@@ -2,6 +2,7 @@ using Documenter, NFLData, DataFrames
 
 makedocs(
     sitename="NFLData.jl",
+    format = Documenter.HTML(assets = ["assets/nflverse-link.js"]),
     pages = [
         "Home" => "index.md",
         "Loaders" => "loaders.md",
