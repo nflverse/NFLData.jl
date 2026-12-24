@@ -28,9 +28,9 @@ PKG_UUID = UUID("38e18452-fdda-4cae-b91e-088906595f57")
         @test size(load_pbp())[1] > 0
         @test size(load_pbp(2022:2023))[1] > 0
     end
-    @testset "load_contracts" begin
-        @test size(load_contracts())[1] > 0
-    end
+    # @testset "load_contracts" begin
+    #     @test size(load_contracts())[1] > 0
+    # end
     @testset "load_draft_picks" begin
         @test size(load_draft_picks())[1] > 0
     end

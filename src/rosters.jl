@@ -81,7 +81,8 @@ end
 Load NFL contract data. For information about this resource, see its data dictionary [here](https://nflreadr.nflverse.com/articles/dictionary_contracts.html).
 """
 function load_contracts()
-    return from_url("https://github.com/nflverse/nflverse-data/releases/download/contracts/historical_contracts",file_type=".csv.gz")
+    throw(ErrorException("This file cannot be read into Julia due to incompatible column types."))
+    # return from_url("https://github.com/nflverse/nflverse-data/releases/download/contracts/historical_contracts")
 end
 
 """
