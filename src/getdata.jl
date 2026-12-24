@@ -94,7 +94,7 @@ function from_url(url::AbstractString; file_type::AbstractString = ".parquet")
             ds = Parquet2.Dataset(res.body)
             df = DataFrame(ds)
         elseif file_type in [".csv",".csv.gz"]
-            df = DataFrame(CSV.File(fname, stringtype = String))
+            df = DataFrame(CSV.File(HTTP.get(url * file_type).body, stringtype = String))
         end
     end 
     return df
@@ -121,7 +121,7 @@ function from_url(url::AbstractString, seasons::Int; file_type::AbstractString =
             ds = Parquet2.Dataset(res.body)
             df = DataFrame(ds)
         elseif file_type in [".csv",".csv.gz"]
-            df = DataFrame(CSV.File(fname, stringtype = String))
+            df = DataFrame(CSV.File(HTTP.get(url * file_type).body, stringtype = String))
         end
     end 
     return df

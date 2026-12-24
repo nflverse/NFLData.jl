@@ -149,4 +149,10 @@ PKG_UUID = UUID("38e18452-fdda-4cae-b91e-088906595f57")
         clear_cache();
         @test length(readdir(path)) == 0
     end
+    @testset "caching disbaled" begin
+        cache_data_pref(false);
+        @test size(load_teams())[1] > 0
+        cache_data_pref(true);
+        @test size(load_teams())[1] > 0 
+    end
 end
