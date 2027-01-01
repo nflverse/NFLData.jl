@@ -121,6 +121,14 @@ PKG_UUID = UUID("38e18452-fdda-4cae-b91e-088906595f57")
     @testset "load_trades" begin
         @test size(load_trades())[1] > 0
     end
+    @testset "load_transactions" begin
+        @test size(load_transactions(2023))[1] > 0
+        @test size(load_transactions())[1] > 0
+        @test size(load_transactions(1990))[1] > 0
+        @test size(load_transactions(2022:2023))[1] > 0
+        @test extrema(load_transactions(true).season) == (1990, most_recent_season(true))
+        @test_throws DomainError load_transactions(1989)
+    end
     @testset "nflverse_game_id" begin
         @test nflverse_game_id(2022, 2, "LAC", "KC") == "2022_02_LAC_KC"
         @test length(nflverse_game_id.(2022, 1:14, "KC", "NE")) == 14
