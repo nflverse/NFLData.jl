@@ -47,6 +47,7 @@ export load_schedules
 export load_snap_counts
 export load_teams
 export load_trades
+export load_transactions
 export clear_cache
 export get_current_week
 export nflverse_game_id

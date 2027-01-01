@@ -207,6 +207,21 @@ julia> load_combine(2023)
                                                           11 columns and 327 rows omitted
 ```
 
+### Transactions
+
+`load_transactions()` returns NFL player transactions since 1990 (signings, trades, waivers, reserve list moves, terminations, and others), with one row per transaction. It is queryable by season and defaults to the current league year. The league year starts in March, so transactions in January and February usually belong to the previous season.
+
+```julia
+julia> load_transactions(2023) # one season
+
+julia> load_transactions(true) # everything since 1990
+```
+
+Keep the following in mind when using this data:
+
+- The source lacks some transactions: reserve/future deals, activations from a reserve list, releases from the practice squad, and the non-football injury and illness lists. The data therefore can't be used to rebuild a team's roster on a given day.
+- `gsis_id` is missing for some players, mostly before 2007. `esb_id` is always available.
+
 ### Other queries
 
 Some data is available to queried with other parameters. For example, you can query ESPN quarterback rating (QBR) data grouped by season or by week:

@@ -18,6 +18,7 @@ export load_draft_picks
 export load_combine
 export load_teams
 export load_trades
+export load_transactions
 
 """
     load_players()
@@ -125,6 +126,24 @@ Load historical NFL trades.
 """
 function load_trades()
     df = from_url("https://github.com/nflverse/nfldata/raw/master/data/trades",file_type = ".csv")
+    return df
+end
+
+"""
+    load_transactions(seasons = most_recent_season(true))
+
+Load NFL player transactions (signings, trades, waivers, reserve list moves, terminations, and others) for a given season. Defaults to the most recent season. Pass in `seasons = true` for all available seasons (1990 to present). For information about this resource, see its data dictionary [here](https://nflverse.com/dictionary/#transactions).
+
+`season` is the league year, which starts in March, so transactions in January and February usually belong to the previous season.
+
+!!! note
+    The source lacks some transactions: reserve/future deals, activations from a reserve list, releases from the practice squad, and the non-football injury and illness lists. This data therefore can't be used to rebuild a team's roster on a given day.
+
+    `gsis_id` is missing for some players, mostly before 2007. `esb_id` is always available.
+"""
+function load_transactions(seasons = most_recent_season(true))
+    seasons = check_years(seasons, 1990, "NFL transactions", true)
+    df = reduce(vcat, from_url.("https://github.com/nflverse/nflverse-data/releases/download/transactions/transactions_", seasons))
     return df
 end
 
